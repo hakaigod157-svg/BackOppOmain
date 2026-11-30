@@ -493,6 +493,13 @@ public class MaintenanceService implements MaintenanceRepository {
 
     }
 
+    @Override
+    public void editMaintEnum(String sessionId, String maintValeur, String payload){
+    JdbcTemplate jUser = userSessionManager.getUserJdbcTemplate(sessionId);
+        String sqlGet = "{call MAINT_OPHAM..x_EditReparation(?,?)}";
+        jUser.update(sqlGet,maintValeur,payload);
+    }
+
 
 
 

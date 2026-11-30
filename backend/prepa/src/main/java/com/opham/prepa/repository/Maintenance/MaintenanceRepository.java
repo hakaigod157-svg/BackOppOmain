@@ -155,5 +155,9 @@ public interface MaintenanceRepository {
 
   List<EtapeEnCours> getEtapeMaint(String sessionId, String maintCode);
 
+    //List<MaintEnumeration> editMaintEnum(String sessionId, String maintValeur);
+
+  void editMaintEnum(String sessionId, String maintValeur, String payload);
+
   /** DemandeMaint getDmdbyCode(String sessionId,String demandeCode); */
 }

@@ -552,6 +552,14 @@ public class MaintenanceController {
     }
 
 
+    @PostMapping("/updaTypeMaint")
+    public ResponseEntity<Void> editEtapeMaint(@RequestHeader("Authorization") String sessionId ,@RequestParam("valeur") String ENUM_VALEUR , @RequestParam("PAYLOAD") String payload){
+        mtnceRepo.editMaintEnum(sessionId,ENUM_VALEUR,payload);
+
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
+
+
 }
 
 

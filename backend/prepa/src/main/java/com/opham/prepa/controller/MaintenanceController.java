@@ -292,18 +292,7 @@ public class MaintenanceController {
 
 
 
-    /**
-     * Méthode lié au bouton "AJOUTER REALISATION "
-     * @param sessionId
-     * @param maintCode
-     * @param intervReal
-     * @param datePrevu
-     * @param action
-     * @param fnr
-     * @param prix
-     * @param marque
-     * @return
-     */
+
     @PostMapping("/addEtapeReal")
     public ResponseEntity<?> addEtapeReal(
             @RequestHeader("Authorization") String sessionId,
@@ -382,12 +371,6 @@ public class MaintenanceController {
             }
         return new ResponseEntity<>(fvoiture,HttpStatus.OK);
     }
-
-
-
-
-
-
 
 
     ///////////////////// TALOHA
@@ -534,8 +517,8 @@ public class MaintenanceController {
         return new ResponseEntity<>(exec, HttpStatus.OK);
     }
     @GetMapping("/getDeadline")
-    public ResponseEntity<List<DeadLine>> getDeadlineTechnique ( @RequestHeader("Authorization") String sessionid , @RequestParam("MAINT_CODE") String maintCode , @RequestParam("ETAPE_LIGNE") String etapeLigne){
-        List<DeadLine> temps = mtnceRepo.getDateButoir(sessionid,maintCode,etapeLigne);
+    public ResponseEntity<List<DeadLine>> getDeadlineTechnique ( @RequestHeader("Authorization") String sessionid , @RequestParam("MAINT_CODE") String maintCode){
+        List<DeadLine> temps = mtnceRepo.getDateButoir(sessionid,maintCode);
         if (temps.isEmpty()){
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         }
@@ -556,6 +539,11 @@ public class MaintenanceController {
     public ResponseEntity<Void> editEtapeMaint(@RequestHeader("Authorization") String sessionId ,@RequestParam("valeur") String ENUM_VALEUR , @RequestParam("PAYLOAD") String payload){
         mtnceRepo.editMaintEnum(sessionId,ENUM_VALEUR,payload);
 
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
+
+    @PutMapping("/updatePJ")
+    public ResponseEntity<Void>editPJ(@RequestHeader("Authorization") String sessionId ){
         return new ResponseEntity<>(HttpStatus.OK);
     }
 

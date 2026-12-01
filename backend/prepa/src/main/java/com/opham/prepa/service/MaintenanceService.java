@@ -470,10 +470,10 @@ public class MaintenanceService implements MaintenanceRepository {
 
 
     @Override
-    public List<DeadLine> getDateButoir(String sessionId,String maintCode,String etapeLigne){
+    public List<DeadLine> getDateButoir(String sessionId,String maintCode){
         JdbcTemplate jUser = userSessionManager.getUserJdbcTemplate(sessionId);
-        String sqlGet = "{call MAINT_OPHAM..x_GetRealisationDeadline(?,?)}";
-        return jUser.query(sqlGet,new Object[]{maintCode,etapeLigne} ,new DeadLineMapper());
+        String sqlGet = "{call MAINT_OPHAM..x_GetRealisationDeadline(?)}";
+        return jUser.query(sqlGet,new Object[]{maintCode} ,new DeadLineMapper());
     }
 
 

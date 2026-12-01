@@ -14,7 +14,7 @@ import java.sql.Timestamp;
 @AllArgsConstructor
 public class DeadLine implements Serializable {
     private String MAINT_CODE;
-    private String ETAPE_LIGNE;
+   // private String ETAPE_LIGNE;
     private Timestamp DATE_DEBUT;
     private Timestamp DATE_FIN;
     private Integer JOURS_RESTANTS;

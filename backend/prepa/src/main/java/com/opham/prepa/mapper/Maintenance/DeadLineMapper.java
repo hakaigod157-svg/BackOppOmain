@@ -12,7 +12,7 @@ public class DeadLineMapper implements RowMapper<DeadLine> {
     public DeadLine mapRow(ResultSet rs, int rowNum) throws SQLException {
         DeadLine ddl = new DeadLine();
         ddl.setMAINT_CODE(rs.getString("MAINT_CODE"));
-        ddl.setETAPE_LIGNE(rs.getString("ETAPE_LIGNE"));
+
         ddl.setDATE_DEBUT(rs.getTimestamp("DATE_DEBUT"));
         ddl.setDATE_FIN(rs.getTimestamp("DATE_FIN"));
         ddl.setJOURS_RESTANTS(rs.getInt("JOURS_RESTANTS"));

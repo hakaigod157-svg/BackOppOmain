@@ -149,7 +149,7 @@ public interface MaintenanceRepository {
 
   List<Etape> getEtapesGlobales(String sessionid);
 
-  List<DeadLine> getDateButoir(String sessionId, String maintCode, String etapeLigne);
+  List<DeadLine> getDateButoir(String sessionId, String maintCode);
 
   List<Maintenance> getMtVT(String sessionId, String VoitNum);
 

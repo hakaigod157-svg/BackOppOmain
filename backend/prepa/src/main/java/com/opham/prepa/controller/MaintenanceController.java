@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.*;
 
 import org.springframework.web.multipart.MultipartFile;
 import java.io.IOException;
+import java.time.LocalDate;
 import java.util.Base64;
 import java.util.Collections;
 import java.util.Date;
@@ -215,7 +216,7 @@ public class MaintenanceController {
         return new ResponseEntity<>(enumerate, HttpStatus.OK);
     }
 
-
+/*
     @GetMapping("/getEtapeListe")
     public ResponseEntity<List<Etape>>getListEtape(
             @RequestHeader ("Authorization") String sessionId ,
@@ -228,6 +229,8 @@ public class MaintenanceController {
         }
         return new ResponseEntity<>(etapeList, HttpStatus.OK);
     }
+
+ */
 
 
     @GetMapping("/etapeEnCours")
@@ -261,14 +264,7 @@ public class MaintenanceController {
         return ResponseEntity.ok().build();
     }
 
-    @GetMapping("/getHistorique")
-    public ResponseEntity<List<Historique>>getHistorique( @RequestHeader ("Authorization") String sessionId ,@RequestParam("DEMANDE_CODE") String demandeCode){
-        List<Historique> farany = mtnceRepo.getHistoriqueDmd(sessionId,demandeCode);
-        if (farany.isEmpty()) {
-            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-        }
-        return new ResponseEntity<>(farany, HttpStatus.OK);
-    }
+
 
     @GetMapping("/getPrepaMaint")
     public ResponseEntity<List<EtapeLigne>> getPrepaMaint(@RequestHeader("Authorization")String sessionId, @RequestParam("MAINT_CODE_LIGNE") String maintCode){
@@ -464,13 +460,10 @@ public class MaintenanceController {
         byte[] fichier = maintenanceService.getEtapePrepaPJ(
                 sessionId, maintCode, etapeLigne
         );
-
         if (fichier == null || fichier.length == 0) {
             return ResponseEntity.notFound().build();
         }
-
         String base64 = Base64.getEncoder().encodeToString(fichier);
-
         return ResponseEntity.ok()
                 .contentType(MediaType.TEXT_PLAIN)
                 .body(base64);
@@ -486,13 +479,10 @@ public class MaintenanceController {
         byte[] fichier = maintenanceService.getEtapeRealPJ(
                 sessionId, maintCode, intervReal
         );
-
         if (fichier == null || fichier.length == 0) {
             return ResponseEntity.notFound().build();
         }
-
         String base64 = Base64.getEncoder().encodeToString(fichier);
-
         return ResponseEntity.ok()
                 .contentType(MediaType.TEXT_PLAIN)
                 .body(base64);
@@ -517,13 +507,31 @@ public class MaintenanceController {
         return new ResponseEntity<>(exec, HttpStatus.OK);
     }
     @GetMapping("/getDeadline")
-    public ResponseEntity<List<DeadLine>> getDeadlineTechnique ( @RequestHeader("Authorization") String sessionid , @RequestParam("MAINT_CODE") String maintCode){
-        List<DeadLine> temps = mtnceRepo.getDateButoir(sessionid,maintCode);
+    public ResponseEntity<List<DeadLine>> getDeadlineTechnique ( @RequestHeader("Authorization") String sessionId , @RequestParam("MAINT_CODE") String maintCode){
+        List<DeadLine> temps = mtnceRepo.getDateButoir(sessionId,maintCode);
         if (temps.isEmpty()){
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         }
         return new ResponseEntity<>(temps, HttpStatus.OK);
     }
+
+    @GetMapping("/getMaxTechnique")
+    public ResponseEntity<LocalDate> getDateFinInterv (@RequestHeader("Authorization") String sessionId , @RequestParam("MAINT_CODE") String maintCode){
+        LocalDate IntervMax = mtnceRepo.getDateFinale(sessionId,maintCode);
+        if (IntervMax == null){
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+        return new ResponseEntity<>(IntervMax, HttpStatus.OK);
+    }
+
+
+    @PostMapping("/DeleteDate")
+    public ResponseEntity<Void> SupprimerDate(@RequestHeader("Authorization") String sessionId , @RequestParam("MAINT_CODE_LIGNE") String maintCode , @RequestParam("MAINT_ETAPE_LIGNE") String etapeLigne){
+        mtnceRepo.DeleteDate(sessionId, maintCode,etapeLigne);
+        return ResponseEntity.ok().build();
+    }
+
+
 
     @GetMapping("/voitureMaint")
     public ResponseEntity<List<Maintenance>> getVoitureMaintenance(@RequestHeader("Authorization") String sessionId , @RequestParam("VOIT_NUM") String VoitImmatrcl){

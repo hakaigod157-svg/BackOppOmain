@@ -8,6 +8,7 @@ import com.opham.prepa.repository.Maintenance.MaintenanceRepository;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 
@@ -63,6 +64,8 @@ public class MaintenanceService implements MaintenanceRepository {
     public String creeMtnceCode(String sessionId) {
         return code.generateCode(sessionId, "MT");
     }
+
+
     /*
     @Override
     public void validerDemande(String sessionId, String demandeCode) {
@@ -72,11 +75,6 @@ public class MaintenanceService implements MaintenanceRepository {
         jdbcTemplate.update(sql, demandeCode, maintCode);
     }
     */
-
-
-
-
-
 
 
     @Override
@@ -155,6 +153,15 @@ public class MaintenanceService implements MaintenanceRepository {
 
 
     @Override
+    public void DeleteDate(String sessionId, String maintCode, String etapeLigne){
+        JdbcTemplate jUSze = userSessionManager.getUserJdbcTemplate(sessionId);
+        String sql = "UPDATE MAINT_OPHAM..MAINT_ETAPE_LIGNE SET MAINT_ETAPE_REEL= null  WHERE MAINT_CODE_LIGNE = ? AND MAINT_ETAPE_LIGNE = ?";
+        jUSze.update(sql,maintCode,etapeLigne);
+
+    }
+
+
+    @Override
     public DemandeMaint getDmdbyCode(String sessionId, String demandeCode) {
         JdbcTemplate jdbcTemplate = userSessionManager.getUserJdbcTemplate(sessionId);
 
@@ -207,15 +214,18 @@ public class MaintenanceService implements MaintenanceRepository {
 
         JdbcTemplate jdbcTemplate =
                 userSessionManager.getUserJdbcTemplate(sessionId);
-        String sql = "{call MAINT_OPHAM..x_ListeTypeMaint()}";
+        String sql = "SELECT ENUM_CODE FROM MAINT_OPHAM..VIEW_TYPE_MAINTENANCE";
         return jdbcTemplate.query(sql,new EnumeratMapper());
     }
+
+
+
     @Override
     public List<Enumerat>getTypeClassific(String sessionId ) {
 
         JdbcTemplate jdbcTemplate =
                 userSessionManager.getUserJdbcTemplate(sessionId);
-        String sql = "{call MAINT_OPHAM..x_ListeClassification()}";
+        String sql = "SELECT ENUM_CODE FROM MAINT_OPHAM..VIEW_TYPE_CLASSIFICATION";
         return jdbcTemplate.query(sql,new EnumeratMapper());
     }
 
@@ -226,7 +236,7 @@ public class MaintenanceService implements MaintenanceRepository {
 
         JdbcTemplate jdbcTemplate =
                 userSessionManager.getUserJdbcTemplate(sessionId);
-        String sql = "{call MAINT_OPHAM..x_ListeExecutions()}";
+        String sql = "SELECT ENUM_CODE FROM MAINT_OPHAM..VIEW_TYPE_EXECUTION";
         return jdbcTemplate.query(sql,new EnumeratMapper());
     }
 
@@ -240,13 +250,7 @@ public class MaintenanceService implements MaintenanceRepository {
         return jdbcTemplate.query(sql,new Object[] {natureEtape, classification} ,new EtapeMapper());
     }
 
-    @Override
-    public void validerEtape(String sessionId, String demandeCode){
-        JdbcTemplate jdbcTemplate =
-                userSessionManager.getUserJdbcTemplate(sessionId);
-        String sql = "{call MAINT_OPHAM..x_GetNextEtape(?)}";
-        jdbcTemplate.update(sql,demandeCode);
-    }
+
 
     @Override
     public void fermerDemande(String sessionId, String demandeCode){
@@ -276,7 +280,7 @@ public class MaintenanceService implements MaintenanceRepository {
         String sql="{call MAINT_OPHAM..x_GetStatutMaintenance(?)}";
         return jj.query(sql,new Object[]{maintCode}, new MaintStatusMapper());
     }
-
+/*
     @Override
     public List<Historique> getHistoriqueDmd(String sessionId, String demandeCode) {
         JdbcTemplate jdb = userSessionManager.getUserJdbcTemplate(sessionId);
@@ -284,6 +288,8 @@ public class MaintenanceService implements MaintenanceRepository {
 
         return jdb.query(sql,  new Object[]{ demandeCode},new HistoriqueMapper());
     }
+
+ */
 
 
     /**
@@ -352,7 +358,7 @@ public class MaintenanceService implements MaintenanceRepository {
     @Override
     public List<Enumerat> getTypeAction(String sessionId){
         JdbcTemplate jdb = userSessionManager.getUserJdbcTemplate(sessionId);
-        String sql = "{call MAINT_OPHAM..x_ListeTypeAction()}";
+        String sql = "SELECT ENUM_CODE FROM MAINT_OPHAM..VIEW_TYPE_ACTION";
         return jdb.query(sql,new EnumeratMapper());
 
     }
@@ -360,13 +366,13 @@ public class MaintenanceService implements MaintenanceRepository {
     @Override
     public List<Enumerat> getFournisseurs(String sessionId){
         JdbcTemplate jdb = userSessionManager.getUserJdbcTemplate(sessionId);
-        String sql = "{call MAINT_OPHAM..x_ListeFournisseurs()}";
+        String sql = "SELECT ENUM_CODE FROM MAINT_OPHAM..VIEW_FOURNISSEURS";
         return jdb.query(sql,new EnumeratMapper());
     }
     @Override
     public List<Enumerat> getMarquePiece(String sessionId) {
         JdbcTemplate jdb = userSessionManager.getUserJdbcTemplate(sessionId);
-        String sql = "{call MAINT_OPHAM..x_ListeMarquePiece()}";
+        String sql = "SELECT ENUM_CODE FROM MAINT_OPHAM..VIEW_MARQUE_PIECE";
         return jdb.query(sql,new EnumeratMapper());
     }
 
@@ -374,7 +380,7 @@ public class MaintenanceService implements MaintenanceRepository {
     @Override
     public List<Enumerat> getTypeRefus(String sessionId){
         JdbcTemplate jdb = userSessionManager.getUserJdbcTemplate(sessionId);
-        String sql = "{call MAINT_OPHAM..x_ListeTypeRefus()}";
+        String sql = "SELECT ENUM_CODE FROM MAINT_OPHAM..VIEW_TYPE_REFUS";
         return jdb.query(sql,new EnumeratMapper());
 
     }
@@ -382,7 +388,7 @@ public class MaintenanceService implements MaintenanceRepository {
     @Override
     public List<FicheVoiture> getListeFicheVoiture(String sessionId){
         JdbcTemplate jdbVoiture = userSessionManager.getUserJdbcTemplate(sessionId);
-        String sql="SELECT * FROM MAINT_OPHAM..MAINT_KM_VOIT";
+        String sql="SELECT ENUM_CODE FROM MAINT_OPHAM..MAINT_KM_VOIT";
         return jdbVoiture.query(sql,new FicheVoitureMapper());
     }
 
@@ -457,7 +463,7 @@ public class MaintenanceService implements MaintenanceRepository {
     @Override
     public List<Enumerat> getReferencePiece (String sessionId ) {
         JdbcTemplate jdb = userSessionManager.getUserJdbcTemplate(sessionId);
-        String sql = "{call MAINT_OPHAM..x_ListeReferences()}";
+        String sql = "SELECT ENUM_CODE FROM MAINT_OPHAM..VIEW_REFERENCE";
         return jdb.query(sql,new EnumeratMapper());
     }
 
@@ -498,6 +504,14 @@ public class MaintenanceService implements MaintenanceRepository {
     JdbcTemplate jUser = userSessionManager.getUserJdbcTemplate(sessionId);
         String sqlGet = "{call MAINT_OPHAM..x_EditReparation(?,?)}";
         jUser.update(sqlGet,maintValeur,payload);
+    }
+
+
+    @Override
+    public LocalDate getDateFinale(String sessionId, String maintCode){
+        JdbcTemplate jUser = userSessionManager.getUserJdbcTemplate(sessionId);
+        String sqlGet = "SELECT MAX(MAINT_DATE_REAL) FROM MAINT_OPHAM..MAINT_REALISATION WHERE MAINT_CODE_REAL = ?";
+       return jUser.queryForObject(sqlGet,LocalDate.class,maintCode);
     }
 
 

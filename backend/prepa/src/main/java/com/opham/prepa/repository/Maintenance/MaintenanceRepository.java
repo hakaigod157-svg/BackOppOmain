@@ -2,6 +2,7 @@ package com.opham.prepa.repository.Maintenance;
 
 import com.opham.prepa.model.Maintenance.*;
 
+import java.time.LocalDate;
 import java.util.Date;
 import java.util.List;
 
@@ -54,7 +55,9 @@ public interface MaintenanceRepository {
 
     void supprDmd(String sessionId, String demandeCode);
 
-    DemandeMaint getDmdbyCode(String sessionId, String demandeCode);
+  void DeleteDate(String sessionId, String maintCode, String etapeLigne);
+
+  DemandeMaint getDmdbyCode(String sessionId, String demandeCode);
 
     Voiture getVoitureByNum(String sessionId, String numVoiture);
 
@@ -72,7 +75,6 @@ public interface MaintenanceRepository {
 
     List<Etape> getEtapesParClass(String sessionId, String natureEtape , String classification);
 
-    void validerEtape(String sessionId, String demandeCode);
 
     void fermerDemande(String sessionId, String demandeCode);
 
@@ -82,7 +84,7 @@ public interface MaintenanceRepository {
 
     List<MaintStatus> getMaintStatus(String sessionId, String maintCode);
 
-    List<Historique> getHistoriqueDmd(String sessionId, String demandeCode);
+   // List<Historique> getHistoriqueDmd(String sessionId, String demandeCode);
 
     List<EtapeLigne> getEtapePrepa(String sessionId, String maintCode);
 
@@ -158,6 +160,8 @@ public interface MaintenanceRepository {
     //List<MaintEnumeration> editMaintEnum(String sessionId, String maintValeur);
 
   void editMaintEnum(String sessionId, String maintValeur, String payload);
+
+  LocalDate getDateFinale(String sessionId, String maintCode);
 
   /** DemandeMaint getDmdbyCode(String sessionId,String demandeCode); */
 }

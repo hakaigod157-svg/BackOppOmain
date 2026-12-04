@@ -556,6 +556,16 @@ public class MaintenanceController {
     }
 
 
+    @GetMapping("/afficheCalendar")
+    public ResponseEntity<List<Calendrier>> getCalendrier(@RequestHeader("Authorization") String sessionId ) {
+        List<Calendrier> cal = mtnceRepo.affichageCalendrier(sessionId);
+        if (cal.isEmpty()){
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+        return new ResponseEntity<>(cal,HttpStatus.OK);
+    }
+
+
 }
 
 

@@ -515,6 +515,14 @@ public class MaintenanceService implements MaintenanceRepository {
     }
 
 
+    @Override
+    public List<Calendrier> affichageCalendrier(String sessionId){
+        JdbcTemplate jUser = userSessionManager.getUserJdbcTemplate(sessionId);
+        String sqlGet = "{call MAINT_OPHAM..x_EtapeCalendrier}";
+        return jUser.query(sqlGet,new CalendrierMapper());
+    }
+
+
 
 
 

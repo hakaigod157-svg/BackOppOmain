@@ -163,5 +163,7 @@ public interface MaintenanceRepository {
 
   LocalDate getDateFinale(String sessionId, String maintCode);
 
+  List<Calendrier> affichageCalendrier(String sessionId);
+
   /** DemandeMaint getDmdbyCode(String sessionId,String demandeCode); */
 }

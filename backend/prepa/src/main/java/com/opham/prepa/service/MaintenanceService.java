@@ -152,13 +152,7 @@ public class MaintenanceService implements MaintenanceRepository {
     }
 
 
-    @Override
-    public void DeleteDate(String sessionId, String maintCode, String etapeLigne){
-        JdbcTemplate jUSze = userSessionManager.getUserJdbcTemplate(sessionId);
-        String sql = "UPDATE MAINT_OPHAM..MAINT_ETAPE_LIGNE SET MAINT_ETAPE_REEL= null  WHERE MAINT_CODE_LIGNE = ? AND MAINT_ETAPE_LIGNE = ?";
-        jUSze.update(sql,maintCode,etapeLigne);
 
-    }
 
 
     @Override
@@ -514,6 +508,13 @@ public class MaintenanceService implements MaintenanceRepository {
        return jUser.queryForObject(sqlGet,LocalDate.class,maintCode);
     }
 
+    @Override
+    public void DeleteDate(String sessionId, String maintCode, String etapeLigne){
+        JdbcTemplate jUSze = userSessionManager.getUserJdbcTemplate(sessionId);
+        String sql = "UPDATE MAINT_OPHAM..MAINT_ETAPE_LIGNE SET MAINT_ETAPE_REEL= null  WHERE MAINT_CODE_LIGNE = ? AND MAINT_ETAPE_LIGNE = ?";
+        jUSze.update(sql,maintCode,etapeLigne);
+
+    }
 
     @Override
     public List<Calendrier> affichageCalendrier(String sessionId){

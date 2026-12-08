@@ -525,13 +525,6 @@ public class MaintenanceController {
     }
 
 
-    @PostMapping("/DeleteDate")
-    public ResponseEntity<Void> SupprimerDate(@RequestHeader("Authorization") String sessionId , @RequestParam("MAINT_CODE_LIGNE") String maintCode , @RequestParam("MAINT_ETAPE_LIGNE") String etapeLigne){
-        mtnceRepo.DeleteDate(sessionId, maintCode,etapeLigne);
-        return ResponseEntity.ok().build();
-    }
-
-
 
     @GetMapping("/voitureMaint")
     public ResponseEntity<List<Maintenance>> getVoitureMaintenance(@RequestHeader("Authorization") String sessionId , @RequestParam("VOIT_NUM") String VoitImmatrcl){
@@ -553,6 +546,12 @@ public class MaintenanceController {
     @PutMapping("/updatePJ")
     public ResponseEntity<Void>editPJ(@RequestHeader("Authorization") String sessionId ){
         return new ResponseEntity<>(HttpStatus.OK);
+    }
+
+    @PostMapping("/DeleteDate")
+    public ResponseEntity<Void> SupprimerDate(@RequestHeader("Authorization") String sessionId , @RequestParam("MAINT_CODE_LIGNE") String maintCode , @RequestParam("MAINT_ETAPE_LIGNE") String etapeLigne){
+        mtnceRepo.DeleteDate(sessionId, maintCode,etapeLigne);
+        return ResponseEntity.ok().build();
     }
 
 

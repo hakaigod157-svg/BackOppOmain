@@ -12,6 +12,7 @@ import java.sql.Date;
 @NoArgsConstructor
 @AllArgsConstructor
 public class Calendrier implements Serializable {
+    private String MAINT_CODE;
     private String MAINT_TYPE;
     private String VOIT_NUM;
     private Date MAINT_ETAPE_PREVU;

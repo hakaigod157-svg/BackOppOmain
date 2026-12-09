@@ -13,8 +13,9 @@ import java.io.Serializable;
 public class FicheVoiture implements Serializable {
     private String IMMATRICULATION;
     private String MARQUE;
-    private Integer ANNEE;
     private String MODELE;
-    private Integer KILOMETRE;
-    private Integer ETAT;
+    private String BENEFICIAIRE;
+    private Integer ANNEE;
+    private Integer KM;
+
 }

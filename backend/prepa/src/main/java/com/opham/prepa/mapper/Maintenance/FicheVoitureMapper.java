@@ -14,9 +14,10 @@ public class FicheVoitureMapper implements RowMapper<FicheVoiture> {
         fv.setIMMATRICULATION(rs.getString("IMMATRICULATION"));
         fv.setMARQUE(rs.getString("MARQUE"));
         fv.setMODELE(rs.getString("MODELE"));
+        fv.setBENEFICIAIRE(rs.getString("BENEFICIAIRE"));
         fv.setANNEE(rs.getInt(  "ANNEE"));
-        fv.setKILOMETRE(rs.getInt("KILOMETRE"));
-        fv.setETAT(rs.getInt("ETAT"));
+        fv.setKM(rs.getInt("KM"));
+
         return fv;
     }
 }

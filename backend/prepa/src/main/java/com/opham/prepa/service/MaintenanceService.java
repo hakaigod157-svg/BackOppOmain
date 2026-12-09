@@ -382,7 +382,7 @@ public class MaintenanceService implements MaintenanceRepository {
     @Override
     public List<FicheVoiture> getListeFicheVoiture(String sessionId){
         JdbcTemplate jdbVoiture = userSessionManager.getUserJdbcTemplate(sessionId);
-        String sql="SELECT ENUM_CODE FROM MAINT_OPHAM..MAINT_KM_VOIT";
+        String sql="{call MAINT_OPHAM..x_VEHICULE}";
         return jdbVoiture.query(sql,new FicheVoitureMapper());
     }
 
@@ -513,7 +513,12 @@ public class MaintenanceService implements MaintenanceRepository {
         JdbcTemplate jUSze = userSessionManager.getUserJdbcTemplate(sessionId);
         String sql = "UPDATE MAINT_OPHAM..MAINT_ETAPE_LIGNE SET MAINT_ETAPE_REEL= null  WHERE MAINT_CODE_LIGNE = ? AND MAINT_ETAPE_LIGNE = ?";
         jUSze.update(sql,maintCode,etapeLigne);
-
+    }
+    @Override
+    public void DeleteDateREAL(String sessionId, String maintCode, String etapeLigne){
+        JdbcTemplate jUSze = userSessionManager.getUserJdbcTemplate(sessionId);
+        String sql = "UPDATE MAINT_OPHAM..MAINT_REALISATION SET MAINT_DATE_REAL= null , MAINT_EXECUTION = null , MAINT_ACTION_REAL = null ,MAINT_REFERENCE_PIECE = null , MAINT_FNR_REAL =null , MAINT_MRAQUE_MARQUE= null, MAINT_PRIX_REAL = NULL , MAINT_PJ_REAL = NULL  WHERE MAINT_CODE_REAL = ? AND MAINT_INTERV_REAL = ?";
+        jUSze.update(sql,maintCode,etapeLigne);
     }
 
     @Override
@@ -521,6 +526,13 @@ public class MaintenanceService implements MaintenanceRepository {
         JdbcTemplate jUser = userSessionManager.getUserJdbcTemplate(sessionId);
         String sqlGet = "{call MAINT_OPHAM..x_EtapeCalendrier}";
         return jUser.query(sqlGet,new CalendrierMapper());
+    }
+
+    @Override
+    public List<Categorie> getCategorieAction(String sessionId){
+        JdbcTemplate jUser = userSessionManager.getUserJdbcTemplate(sessionId);
+        String sqlGet = "SELECT * FROM MAINT_OPHAM..VIEW_CATEGORIE_ACTION";
+        return jUser.query(sqlGet,new CategorieMapper());
     }
 
 

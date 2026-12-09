@@ -553,6 +553,11 @@ public class MaintenanceController {
         mtnceRepo.DeleteDate(sessionId, maintCode,etapeLigne);
         return ResponseEntity.ok().build();
     }
+    @PostMapping("/DeleteDateREAL")
+    public ResponseEntity<Void> SupprimerDateREAL(@RequestHeader("Authorization") String sessionId , @RequestParam("MAINT_CODE_REAL") String maintCode , @RequestParam("MAINT_INTERV_REAL") String etapeLigne){
+        mtnceRepo.DeleteDateREAL(sessionId, maintCode,etapeLigne);
+        return ResponseEntity.ok().build();
+    }
 
 
     @GetMapping("/afficheCalendar")
@@ -562,6 +567,16 @@ public class MaintenanceController {
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         }
         return new ResponseEntity<>(cal,HttpStatus.OK);
+    }
+
+    @GetMapping("/catgris")
+    public ResponseEntity<List<Categorie>>getCategAction(@RequestHeader("Authorization") String sessionId){
+        List<Categorie> gri = mtnceRepo.getCategorieAction(sessionId);
+        if (gri.isEmpty()){
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+        return new ResponseEntity<>(gri,HttpStatus.OK);
+
     }
 
 

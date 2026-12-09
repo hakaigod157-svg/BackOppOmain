@@ -163,7 +163,11 @@ public interface MaintenanceRepository {
 
   LocalDate getDateFinale(String sessionId, String maintCode);
 
+  void DeleteDateREAL(String sessionId, String maintCode, String etapeLigne);
+
   List<Calendrier> affichageCalendrier(String sessionId);
+
+  List<Categorie> getCategorieAction(String sessionId);
 
   /** DemandeMaint getDmdbyCode(String sessionId,String demandeCode); */
 }

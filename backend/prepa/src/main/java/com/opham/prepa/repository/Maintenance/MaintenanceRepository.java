@@ -169,5 +169,7 @@ public interface MaintenanceRepository {
 
   List<Categorie> getCategorieAction(String sessionId);
 
+  List<Enumerat> getRealisation(String sessionId, String classification);
+
   /** DemandeMaint getDmdbyCode(String sessionId,String demandeCode); */
 }

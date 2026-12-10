@@ -28,4 +28,6 @@ public class Maintenance implements Serializable {
     @DateTimeFormat(pattern = "yyyy-MM-dd")
     private Date MAINT_DATEMODIF;
 
+    private String MAINT_KM_SORTIE;
+
 }

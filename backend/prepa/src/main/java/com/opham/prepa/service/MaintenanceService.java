@@ -535,6 +535,14 @@ public class MaintenanceService implements MaintenanceRepository {
         return jUser.query(sqlGet,new CategorieMapper());
     }
 
+    @Override
+    public List<Enumerat> getRealisation(String sessionId, String classification){
+        JdbcTemplate jZ = userSessionManager.getUserJdbcTemplate(sessionId);
+        //String sqlget = "SELECT ENUM_CODE FROM MAINT_OPHAM..MAINT_ENUMERATION WHERE ENUM_VALEUR LIKE '%ETAPE_REAL_%' AND ENUM_VALEUR NOT LIKE '%ETAPE_REAL_' + ? + '%'";
+        String sqlget = "SELECT DISTINCT ENUM_CODE FROM MAINT_ENUMERATION WHERE ENUM_VALEUR LIKE '%ETAPE_REAL_%' AND ENUM_CODE NOT IN (SELECT ENUM_CODE FROM MAINT_ENUMERATION WHERE ENUM_VALEUR LIKE '%ETAPE_REAL_' + ? +'%')";
+        return jZ.query(sqlget,new Object[]{classification},new EnumeratMapper());
+    }
+
 
 
 

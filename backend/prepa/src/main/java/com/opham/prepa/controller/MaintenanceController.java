@@ -359,14 +359,7 @@ public class MaintenanceController {
     }
 
 
-    @GetMapping("/getFicheVoitures")
-    public ResponseEntity<List<FicheVoiture>> getFicheVoit(@RequestHeader("Authorization") String sessionId){
-        List<FicheVoiture> fvoiture = mtnceRepo.getListeFicheVoiture(sessionId);
-        if(fvoiture.isEmpty()){
-            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
-            }
-        return new ResponseEntity<>(fvoiture,HttpStatus.OK);
-    }
+
 
 
     ///////////////////// TALOHA
@@ -506,6 +499,18 @@ public class MaintenanceController {
         }
         return new ResponseEntity<>(exec, HttpStatus.OK);
     }
+
+    @GetMapping("/getRealisation")
+        public ResponseEntity<List<Enumerat>> getRealisationList(@RequestHeader("Authorization") String sessionId ,@RequestParam("MAINT_CLASSIFICATION") String classif ){
+        List<Enumerat> real = mtnceRepo.getRealisation(sessionId,classif);
+        if(real.isEmpty()){
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+        return new ResponseEntity<>(real, HttpStatus.OK);
+
+    }
+
+
     @GetMapping("/getDeadline")
     public ResponseEntity<List<DeadLine>> getDeadlineTechnique ( @RequestHeader("Authorization") String sessionId , @RequestParam("MAINT_CODE") String maintCode){
         List<DeadLine> temps = mtnceRepo.getDateButoir(sessionId,maintCode);
@@ -567,6 +572,15 @@ public class MaintenanceController {
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         }
         return new ResponseEntity<>(cal,HttpStatus.OK);
+    }
+
+    @GetMapping("/getFicheVoitures")
+    public ResponseEntity<List<FicheVoiture>> getFicheVoit(@RequestHeader("Authorization") String sessionId){
+        List<FicheVoiture> fvoiture = mtnceRepo.getListeFicheVoiture(sessionId);
+        if(fvoiture.isEmpty()){
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+        return new ResponseEntity<>(fvoiture,HttpStatus.OK);
     }
 
     @GetMapping("/catgris")

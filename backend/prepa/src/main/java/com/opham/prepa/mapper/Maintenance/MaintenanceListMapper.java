@@ -24,9 +24,6 @@ public class MaintenanceListMapper implements RowMapper<Maintenance> {
         mtnce.setMAINT_DATECRE(rs.getDate("MAINT_DATECRE"));
         mtnce.setMAINT_DATEMODIF(rs.getDate("MAINT_DATEMODIF"));
         mtnce.setMAINT_KM_SORTIE(rs.getString("MAINT_KM_SORTIE"));
-
-
-
         return mtnce;
     }
 }

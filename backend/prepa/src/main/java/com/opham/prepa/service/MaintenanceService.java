@@ -35,7 +35,7 @@ public class MaintenanceService implements MaintenanceRepository {
         JdbcTemplate jdbcTemplate =
                 userSessionManager.getUserJdbcTemplate(sessionId);
 
-        String sql ="{call MAINT_OPHAM..x_ListDemandes} ";
+        String sql ="SELECT * FROM MAINT_OPHAM..MAINT_DEMANDE ";
 
         System.out.println(sql);
         return jdbcTemplate.query(
@@ -50,7 +50,7 @@ public class MaintenanceService implements MaintenanceRepository {
     @Override
     public List<Maintenance> getMaintenance(String sessionId) {
         JdbcTemplate jdbcTemplate = userSessionManager.getUserJdbcTemplate(sessionId);
-        String sql = "{call MAINT_OPHAM..x_ListeMaintenances}";
+        String sql = "SELECT * FROM MAINT_OPHAM..MAINT_MAINTENANCE";
         return jdbcTemplate.query(sql,new MaintenanceListMapper());
     }
 
@@ -535,17 +535,26 @@ public class MaintenanceService implements MaintenanceRepository {
         return jUser.query(sqlGet,new CategorieMapper());
     }
 
+
+    public List<Categorie> getCategorieActionPP(String sessionId){
+        JdbcTemplate jUser = userSessionManager.getUserJdbcTemplate(sessionId);
+        String sqlGet = "SELECT ORDRE,LISTE FROM MAINT_OPHAM..VIEW_CATEGORIE_ACTION WHERE ";
+        return jUser.query(sqlGet,new CategorieMapper());
+    }
+
     @Override
     public List<Enumerat> getRealisation(String sessionId, String classification){
         JdbcTemplate jZ = userSessionManager.getUserJdbcTemplate(sessionId);
-        //String sqlget = "SELECT ENUM_CODE FROM MAINT_OPHAM..MAINT_ENUMERATION WHERE ENUM_VALEUR LIKE '%ETAPE_REAL_%' AND ENUM_VALEUR NOT LIKE '%ETAPE_REAL_' + ? + '%'";
-        String sqlget = "SELECT DISTINCT ENUM_CODE FROM MAINT_ENUMERATION WHERE ENUM_VALEUR LIKE '%ETAPE_REAL_%' AND ENUM_CODE NOT IN (SELECT ENUM_CODE FROM MAINT_ENUMERATION WHERE ENUM_VALEUR LIKE '%ETAPE_REAL_' + ? +'%')";
+        String sqlget = "SELECT DISTINCT ENUM_CODE FROM MAINT_OPHAM..MAINT_ENUMERATION WHERE ENUM_VALEUR LIKE '%ETAPE_REAL_%' AND ENUM_CODE NOT IN (SELECT ENUM_CODE FROM MAINT_OPHAM..MAINT_ENUMERATION WHERE ENUM_VALEUR LIKE '%ETAPE_REAL_' + ? +'%')";
         return jZ.query(sqlget,new Object[]{classification},new EnumeratMapper());
     }
 
-
-
-
+   @Override
+    public Integer PJChecker(String sessionId,String etape){
+        JdbcTemplate jZ = userSessionManager.getUserJdbcTemplate(sessionId);
+        String sqlGet = "SELECT PJ from MAINT_OPHAM..MAINT_PARAMETRE WHERE CODE = ?";
+        return jZ.queryForObject(sqlGet,Integer.class,etape);
+    }
 
 
 }

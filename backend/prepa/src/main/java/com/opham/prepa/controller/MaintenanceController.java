@@ -286,9 +286,6 @@ public class MaintenanceController {
     }
 
 
-
-
-
     @PostMapping("/addEtapeReal")
     public ResponseEntity<?> addEtapeReal(
             @RequestHeader("Authorization") String sessionId,
@@ -303,11 +300,7 @@ public class MaintenanceController {
         return ResponseEntity.ok(Collections.singletonMap("success", true));
     }
 
-    /**
-     *
-     * @param sessionId
-     * @return
-     */
+
     @GetMapping("/getActions")
     public ResponseEntity<List<Enumerat>> getActions(@RequestHeader("Authorization") String sessionId){
         List<Enumerat> action = mtnceRepo.getTypeAction(sessionId);
@@ -317,11 +310,7 @@ public class MaintenanceController {
         return new ResponseEntity<>(action, HttpStatus.OK);
     }
 
-    /**
-     *
-     * @param sessionId
-     * @return
-     */
+
     @GetMapping("/getMarque")
     public ResponseEntity<List<Enumerat>> getMarquePiece(@RequestHeader("Authorization") String sessionId){
         List<Enumerat> marquePiece = mtnceRepo.getMarquePiece(sessionId);
@@ -402,13 +391,7 @@ public class MaintenanceController {
         byte[] contenu = file != null && !file.isEmpty()
                 ? file.getBytes()
                 : null;
-        maintenanceService.validerEtapePrepa(
-                sessionId,
-                maintCode,
-                etapeLigne,
-                datePrepa,
-                contenu
-        );
+        maintenanceService.validerEtapePrepa(sessionId,maintCode,etapeLigne,datePrepa,contenu);
 
         return ResponseEntity.ok(
                 Collections.singletonMap("success", true)
@@ -591,6 +574,12 @@ public class MaintenanceController {
         }
         return new ResponseEntity<>(gri,HttpStatus.OK);
 
+    }
+
+    @GetMapping("/pjCheck")
+    public ResponseEntity<Integer> PJTester(@RequestHeader("Authorization")String sesionId , @RequestParam("CODE") String code){
+       Integer aona =  mtnceRepo.PJChecker(sesionId,code);
+        return new ResponseEntity<>(aona,HttpStatus.OK);
     }
 
 

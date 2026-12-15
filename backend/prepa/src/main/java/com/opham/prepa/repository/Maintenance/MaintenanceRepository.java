@@ -171,5 +171,7 @@ public interface MaintenanceRepository {
 
   List<Enumerat> getRealisation(String sessionId, String classification);
 
+  Integer PJChecker(String sessionId, String etape);
+
   /** DemandeMaint getDmdbyCode(String sessionId,String demandeCode); */
 }

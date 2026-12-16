@@ -453,6 +453,40 @@ public class MaintenanceService implements MaintenanceRepository {
         return resultat.isEmpty() ? null : resultat.get(0);
     }
 
+    @Override
+    public void updatePJReal(byte[] fichier,String sessionId,String maintCode,String etape){
+        JdbcTemplate jz = userSessionManager.getUserJdbcTemplate(sessionId);
+
+        if (fichier != null && fichier.length > 0) {
+            String sqlUpdate =
+             """
+                UPDATE MAINT_OPHAM..MAINT_REALISATION
+                SET MAINT_PJ_REAL = ?
+                WHERE MAINT_CODE_REAL = ?
+                AND MAINT_INTERV_REAL = ?
+            """;
+
+            jz.update(sqlUpdate, fichier, maintCode, etape);
+        }
+    }
+
+    @Override
+    public void updatePJ(byte[] fichier,String sessionId,String maintCode,String etape){
+        JdbcTemplate jz = userSessionManager.getUserJdbcTemplate(sessionId);
+
+        if (fichier != null && fichier.length > 0) {
+            String sqlUpdate =
+             """
+                UPDATE MAINT_OPHAM..MAINT_REALISATION
+                SET MAINT_ETAPE_PJ = ?
+                WHERE MAINT_CODE_LIGNE = ?
+                AND MAINT_ETAPE_LIGNE = ?
+            """;
+
+            jz.update(sqlUpdate, fichier, maintCode, etape);
+        }
+    }
+
 
     @Override
     public List<Enumerat> getReferencePiece (String sessionId ) {
@@ -514,6 +548,8 @@ public class MaintenanceService implements MaintenanceRepository {
         String sql = "UPDATE MAINT_OPHAM..MAINT_ETAPE_LIGNE SET MAINT_ETAPE_REEL= null  WHERE MAINT_CODE_LIGNE = ? AND MAINT_ETAPE_LIGNE = ?";
         jUSze.update(sql,maintCode,etapeLigne);
     }
+
+
     @Override
     public void DeleteDateREAL(String sessionId, String maintCode, String etapeLigne){
         JdbcTemplate jUSze = userSessionManager.getUserJdbcTemplate(sessionId);
@@ -536,10 +572,10 @@ public class MaintenanceService implements MaintenanceRepository {
     }
 
 
-    public List<Categorie> getCategorieActionPP(String sessionId){
+    public List<Categorie> getCategorieActionPP(String sessionId,String etape){
         JdbcTemplate jUser = userSessionManager.getUserJdbcTemplate(sessionId);
         String sqlGet = "SELECT ORDRE,LISTE FROM MAINT_OPHAM..VIEW_CATEGORIE_ACTION WHERE ";
-        return jUser.query(sqlGet,new CategorieMapper());
+        return jUser.query(sqlGet,new Object[]{etape},new CategorieMapper());
     }
 
     @Override

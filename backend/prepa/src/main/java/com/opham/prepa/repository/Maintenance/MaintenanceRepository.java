@@ -147,7 +147,11 @@ public interface MaintenanceRepository {
     byte[] getEtapeRealPJ(
             String sessionId, String maintCode, String intervReal);
 
-    List<Enumerat> getReferencePiece(String sessionId);
+  void updatePJReal(byte[] fichier, String sessionId, String maintCode, String etape);
+
+  void updatePJ(byte[] fichier, String sessionId, String maintCode, String etape);
+
+  List<Enumerat> getReferencePiece(String sessionId);
 
   List<Etape> getEtapesGlobales(String sessionid);
 

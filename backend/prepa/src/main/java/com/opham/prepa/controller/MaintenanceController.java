@@ -2,6 +2,7 @@ package com.opham.prepa.controller;
 import com.opham.prepa.model.Maintenance.*;
 import com.opham.prepa.service.MaintenanceService;
 import org.apache.coyote.Response;
+import org.apache.tomcat.util.http.parser.Authorization;
 import org.springframework.http.MediaType;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -580,6 +581,18 @@ public class MaintenanceController {
     public ResponseEntity<Integer> PJTester(@RequestHeader("Authorization")String sesionId , @RequestParam("CODE") String code){
        Integer aona =  mtnceRepo.PJChecker(sesionId,code);
         return new ResponseEntity<>(aona,HttpStatus.OK);
+    }
+
+    @PutMapping("/updatePj")
+    public ResponseEntity<Void> PjUpdater(@RequestHeader("Authorization")String sessionId,@RequestParam("MAINT_CODE_LIGNE")String maintCode , @RequestParam("MAINT_ETAPE_LIGNE") String etape ,@RequestPart("MAINT_PJ_REAL") byte[] fich){
+        mtnceRepo.updatePJ(fich,sessionId,maintCode,etape);
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
+
+    @PutMapping("/updatePjReal")
+    public ResponseEntity<Void> PjREALUpdater(@RequestHeader("Authorization")String sessionId,@RequestParam("MAINT_CODE_REAL")String maintCode , @RequestParam("MAINT_INTERV_REAL") String real , @RequestPart("MAINT_PJ_REAL")byte[] fich){
+        mtnceRepo.updatePJReal(fich,sessionId,maintCode,real);
+        return new ResponseEntity<>(HttpStatus.OK);
     }
 
 

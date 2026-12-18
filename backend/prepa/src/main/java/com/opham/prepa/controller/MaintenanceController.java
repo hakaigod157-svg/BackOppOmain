@@ -577,6 +577,27 @@ public class MaintenanceController {
 
     }
 
+
+    @GetMapping("/catAct")
+    public ResponseEntity<List<Categorie>>getCategActionPP(@RequestHeader("Authorization") String sessionId ,@RequestParam("ORDRE")Integer ordre){
+        List<Categorie> a = mtnceRepo.getCategorieActionPP(sessionId,ordre);
+        if (a.isEmpty()){
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+        return new ResponseEntity<>(a,HttpStatus.OK);
+
+    }
+
+    @GetMapping("/actionOrd")
+    public ResponseEntity<List<Action>> getActionOrd(@RequestHeader ("Authorization") String sessionId){
+        List<Action> aaa  = maintenanceService.getActionOrdonnee(sessionId);
+        if (aaa.isEmpty()){
+            return new ResponseEntity<>(HttpStatus.NO_CONTENT);
+        }
+        return new ResponseEntity<>(aaa,HttpStatus.OK);
+    }
+
+
     @GetMapping("/pjCheck")
     public ResponseEntity<Integer> PJTester(@RequestHeader("Authorization")String sesionId , @RequestParam("CODE") String code){
        Integer aona =  mtnceRepo.PJChecker(sesionId,code);

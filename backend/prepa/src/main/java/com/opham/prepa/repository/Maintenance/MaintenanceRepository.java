@@ -173,6 +173,8 @@ public interface MaintenanceRepository {
 
   List<Categorie> getCategorieAction(String sessionId);
 
+  List<Categorie> getCategorieActionPP(String sessionId, Integer etape);
+
   List<Enumerat> getRealisation(String sessionId, String classification);
 
   Integer PJChecker(String sessionId, String etape);

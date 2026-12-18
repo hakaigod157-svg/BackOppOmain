@@ -10,11 +10,9 @@ import java.sql.Timestamp;
 @Data
 @NoArgsConstructor
 @AllArgsConstructor
-public class Historique {
-    private String demandeCode;
-    private Timestamp date;
-    private int demandeEtat;
-    private int userId;
-    private String userNom;
+public class Action {
+    private String ENUM_CODE;
+    private Integer ORDRE;
+
 
 }

@@ -358,12 +358,8 @@ public class MaintenanceService implements MaintenanceRepository {
     }
 
 
-    public List<Action> getActionOrdonnee(String sessionId ){
-        JdbcTemplate jdb = userSessionManager.getUserJdbcTemplate(sessionId);
-        String sql = "SELECT ENUM_CODE,ORDRE FROM MAINT_OPHAM..VIEW_TYPE_ACTION";
-        return jdb.query(sql,new ActionMapper());
 
-    }
+
     @Override
     public List<Enumerat> getFournisseurs(String sessionId){
         JdbcTemplate jdb = userSessionManager.getUserJdbcTemplate(sessionId);
@@ -584,6 +580,22 @@ public class MaintenanceService implements MaintenanceRepository {
         String sqlGet = "SELECT * FROM MAINT_OPHAM..VIEW_CATEGORIE_ACTION WHERE ORDRE = ? ";
         return jUser.query(sqlGet,new Object[]{etape},new CategorieMapper());
     }
+
+    public List<Action> getActionOrdonnee(String sessionId ){
+        JdbcTemplate jdb = userSessionManager.getUserJdbcTemplate(sessionId);
+        String sql = "SELECT ENUM_CODE,ORDRE FROM MAINT_OPHAM..VIEW_TYPE_ACTION";
+        return jdb.query(sql,new ActionMapper());
+    }
+
+
+
+    public List<Action> getActffionOrdonnee(String sessionId, List<Integer> M){
+        JdbcTemplate jdb = userSessionManager.getUserJdbcTemplate(sessionId);
+        String sql = "SELECT ENUM_CODE FROM MAINT_OPHAM..VIEW_TYPE_ACTION WHERE ORDRE IN ?";
+        return jdb.query(sql,new Object[]{M}, new ActionMapper());
+    }
+
+
 
     @Override
     public List<Enumerat> getRealisation(String sessionId, String classification){

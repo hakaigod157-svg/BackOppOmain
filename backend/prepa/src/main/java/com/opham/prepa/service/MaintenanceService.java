@@ -6,9 +6,12 @@ import com.opham.prepa.model.Maintenance.*;
 import com.opham.prepa.partage.CodeGenerator;
 import com.opham.prepa.repository.Maintenance.MaintenanceRepository;
 import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.jdbc.core.SqlParameterValue;
 import org.springframework.stereotype.Repository;
 
+import java.sql.Types;
 import java.time.LocalDate;
+import java.util.Base64;
 import java.util.Date;
 import java.util.List;
 
@@ -286,11 +289,7 @@ public class MaintenanceService implements MaintenanceRepository {
  */
 
 
-    /**
-     * @param sessionId
-     * @param maintCode
-     * @return
-     */
+
     @Override
     public List<EtapeLigne> getEtapePrepa(String sessionId , String maintCode){
         JdbcTemplate jdb = userSessionManager.getUserJdbcTemplate(sessionId);
@@ -386,6 +385,13 @@ public class MaintenanceService implements MaintenanceRepository {
     public List<FicheVoiture> getListeFicheVoiture(String sessionId){
         JdbcTemplate jdbVoiture = userSessionManager.getUserJdbcTemplate(sessionId);
         String sql="{call MAINT_OPHAM..x_VEHICULE}";
+        return jdbVoiture.query(sql,new FicheVoitureMapper());
+    }
+
+    @Override
+    public List<FicheVoiture> getListeVoiture(String sessionId){
+        JdbcTemplate jdbVoiture = userSessionManager.getUserJdbcTemplate(sessionId);
+        String sql="SELECT * FROM MAINT_OPHAM..MAINT_VOITURE";
         return jdbVoiture.query(sql,new FicheVoitureMapper());
     }
 
@@ -591,7 +597,7 @@ public class MaintenanceService implements MaintenanceRepository {
 
     public List<Action> getActffionOrdonnee(String sessionId, List<Integer> M){
         JdbcTemplate jdb = userSessionManager.getUserJdbcTemplate(sessionId);
-        String sql = "SELECT ENUM_CODE FROM MAINT_OPHAM..VIEW_TYPE_ACTION WHERE ORDRE IN ?";
+        String sql = "SELECT ENUM_CODE,ORDRE FROM MAINT_OPHAM..VIEW_TYPE_ACTION WHERE ORDRE IN ?";
         return jdb.query(sql,new Object[]{M}, new ActionMapper());
     }
 
@@ -609,6 +615,120 @@ public class MaintenanceService implements MaintenanceRepository {
         JdbcTemplate jZ = userSessionManager.getUserJdbcTemplate(sessionId);
         String sqlGet = "SELECT PJ from MAINT_OPHAM..MAINT_PARAMETRE WHERE CODE = ?";
         return jZ.queryForObject(sqlGet,Integer.class,etape);
+    }
+
+
+
+
+    public void addFicheVoiture(
+            String sessionId,
+            String immatriculation,
+            String marque,
+            Integer annee,
+            String modele,
+            String beneficiaire,
+            Integer km,
+            Integer etat,
+            byte[] imageBytes) {
+
+        JdbcTemplate jdb = userSessionManager.getUserJdbcTemplate(sessionId);
+
+        String checkSql = "SELECT COUNT(*) FROM MAINT_OPHAM..MAINT_VOITURE WHERE IMMATRICULATION = ?";
+        Integer count = jdb.queryForObject(checkSql, Integer.class, immatriculation);
+        if (count != null && count > 0) {
+            throw new IllegalArgumentException("Un véhicule avec cette immatriculation existe déjà.");
+        }
+
+        String sql = "INSERT INTO MAINT_OPHAM..MAINT_VOITURE "
+                + "(IMMATRICULATION, MARQUE, ANNEE, MODELE, BENEFICIAIRE, KM, ETAT, IMAGE) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+
+        jdb.update(
+                sql,
+                immatriculation,
+                marque,
+                annee,
+                modele,
+                beneficiaire,
+                km != null ? km : 0,
+                etat != null ? etat : 1,
+                new SqlParameterValue(Types.LONGVARBINARY, imageBytes)
+        );
+    }
+
+    // 2. MODIFICATION DANS MAINT_VOITURE
+    public void updateFicheVoiture(
+            String sessionId,
+            String immatriculation,
+            String marque,
+            Integer annee,
+            String modele,
+            String beneficiaire,
+            Integer km,
+            Integer etat,
+            byte[] imageBytes) {
+
+        JdbcTemplate jdb = userSessionManager.getUserJdbcTemplate(sessionId);
+
+        if (imageBytes != null && imageBytes.length > 0) {
+            String sql = "UPDATE MAINT_OPHAM..MAINT_VOITURE SET "
+                    + "MARQUE = ?, "
+                    + "ANNEE = ?, "
+                    + "MODELE = ?, "
+                    + "BENEFICIAIRE = ?, "
+                    + "KM = ?, "
+                    + "ETAT = ?, "
+                    + "IMAGE = ? "
+                    + "WHERE IMMATRICULATION = ?";
+
+            jdb.update(
+                    sql,
+                    marque,
+                    annee,
+                    modele,
+                    beneficiaire,
+                    km != null ? km : 0,
+                    etat != null ? etat : 1,
+                    new SqlParameterValue(Types.LONGVARBINARY, imageBytes),
+                    immatriculation
+            );
+        } else {
+            // Ne pas écraser IMAGE si aucune nouvelle photo n'a été envoyée
+            String sql = "UPDATE MAINT_OPHAM..MAINT_VOITURE SET "
+                    + "MARQUE = ?, "
+                    + "ANNEE = ?, "
+                    + "MODELE = ?, "
+                    + "BENEFICIAIRE = ?, "
+                    + "KM = ?, "
+                    + "ETAT = ? "
+                    + "WHERE IMMATRICULATION = ?";
+
+            jdb.update(
+                    sql,
+                    marque,
+                    annee,
+                    modele,
+                    beneficiaire,
+                    km != null ? km : 0,
+                    etat != null ? etat : 1,
+                    immatriculation
+            );
+        }
+    }
+
+    public String getVoitureImage(String sessionId, String immatriculation) {
+        JdbcTemplate jdb = userSessionManager.getUserJdbcTemplate(sessionId);
+
+
+        jdb.execute("SET TEXTSIZE 10485760");
+
+        String sql = "SELECT IMAGE FROM MAINT_OPHAM..MAINT_VOITURE WHERE IMMATRICULATION = ?";
+        List<byte[]> rows = jdb.query(sql, (rs, rowNum) -> rs.getBytes("IMAGE"), immatriculation);
+
+        if (rows.isEmpty() || rows.get(0) == null || rows.get(0).length == 0) {
+            return null;
+        }
+        return Base64.getEncoder().encodeToString(rows.get(0));
     }
 
 

@@ -98,6 +98,8 @@ public interface MaintenanceRepository {
 
     //void validerEtapePrepa(String sessionId, String maintCode, String etapeLigne);
 
+    List<FicheVoiture> getListeVoiture(String sessionId);
+
     /**void validerEtapeReal(String sessionId, String maintCode, String intervReal,
                           String action, String fnr, Double prix, String marque, String dateReal);
      */

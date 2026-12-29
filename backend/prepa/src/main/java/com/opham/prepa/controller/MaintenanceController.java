@@ -560,7 +560,7 @@ public class MaintenanceController {
 
     @GetMapping("/getFicheVoitures")
     public ResponseEntity<List<FicheVoiture>> getFicheVoit(@RequestHeader("Authorization") String sessionId){
-        List<FicheVoiture> fvoiture = mtnceRepo.getListeFicheVoiture(sessionId);
+        List<FicheVoiture> fvoiture = mtnceRepo.getListeVoiture(sessionId);
         if(fvoiture.isEmpty()){
             return new ResponseEntity<>(HttpStatus.NO_CONTENT);
         }
@@ -613,6 +613,85 @@ public class MaintenanceController {
     public ResponseEntity<Void> PjREALUpdater(@RequestHeader("Authorization")String sessionId,@RequestParam("MAINT_CODE_REAL")String maintCode , @RequestParam("MAINT_INTERV_REAL") String real , @RequestPart("MAINT_PJ_REAL")byte[] fich){
         mtnceRepo.updatePJReal(fich,sessionId,maintCode,real);
         return new ResponseEntity<>(HttpStatus.OK);
+    }
+
+
+    @PostMapping(value = "/addFicheVoiture", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<?> addFicheVoiture(
+            @RequestHeader("Authorization") String sessionId,
+            @RequestParam("IMMATRICULATION") String immatriculation,
+            @RequestParam("MARQUE") String marque,
+            @RequestParam("ANNEE") Integer annee,
+            @RequestParam("MODELE") String modele,
+            @RequestParam(value = "BENEFICIAIRE", required = false, defaultValue = "") String beneficiaire,
+            @RequestParam("KM") Integer km,
+            @RequestParam(value = "ETAT", required = false, defaultValue = "1") Integer etat,
+            @RequestParam(value = "IMAGE", required = false) MultipartFile image) {
+        try {
+            byte[] imageBytes = (image != null && !image.isEmpty()) ? image.getBytes() : null;
+            maintenanceService.addFicheVoiture(
+                    sessionId,
+                    immatriculation.trim().toUpperCase(),
+                    marque.trim().toUpperCase(),
+                    annee,
+                    modele.trim(),
+                    beneficiaire.trim(),
+                    km,
+                    etat,
+                    imageBytes
+            );
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body(Collections.singletonMap("success", true));
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.CONFLICT).body(e.getMessage());
+        } catch (IOException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Impossible de lire l'image envoyée.");
+        }
+    }
+
+    @PutMapping(value = "/updateFicheVoiture", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<?> updateFicheVoiture(
+            @RequestHeader("Authorization") String sessionId,
+            @RequestParam("IMMATRICULATION") String immatriculation,
+            @RequestParam("MARQUE") String marque,
+            @RequestParam("ANNEE") Integer annee,
+            @RequestParam("MODELE") String modele,
+            @RequestParam(value = "BENEFICIAIRE", required = false, defaultValue = "") String beneficiaire,
+            @RequestParam("KM") Integer km,
+            @RequestParam(value = "ETAT", required = false, defaultValue = "1") Integer etat,
+            @RequestParam(value = "IMAGE", required = false) MultipartFile image) {
+        try {
+            byte[] imageBytes = (image != null && !image.isEmpty()) ? image.getBytes() : null;
+            maintenanceService.updateFicheVoiture(
+                    sessionId,
+                    immatriculation.trim().toUpperCase(),
+                    marque.trim().toUpperCase(),
+                    annee,
+                    modele.trim(),
+                    beneficiaire.trim(),
+                    km,
+                    etat,
+                    imageBytes
+            );
+            return ResponseEntity.ok(Collections.singletonMap("success", true));
+        } catch (IOException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Impossible de lire l'image envoyée.");
+        }
+    }
+
+
+
+    @GetMapping("/getVoitureImage")
+    public ResponseEntity<String> getVoitureImage(
+            @RequestHeader("Authorization") String sessionId,
+            @RequestParam("IMMATRICULATION") String immatriculation) {
+        String base64 = maintenanceService.getVoitureImage(sessionId, immatriculation.trim().toUpperCase());
+        if (base64 == null) {
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.ok(base64);
     }
 
 

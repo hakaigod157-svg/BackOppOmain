@@ -18,6 +18,7 @@ public class EtapeLigneMapper implements RowMapper<EtapeLigne> {
         lgn.setMAINT_ETAPE_ETAT(rs.getInt("MAINT_ETAPE_ETAT"));
         lgn.setMAINT_ETAPE_UPLOAD(rs.getInt("MAINT_ETAPE_UPLOAD"));
         lgn.setMAINT_ETAPE_HAS_PJ(rs.getInt("MAINT_ETAPE_HAS_PJ"));
+        lgn.setMAINT_ETAPE_COMM(rs.getString("MAINT_ETAPE_COMM"));
         return lgn;
     }
 }

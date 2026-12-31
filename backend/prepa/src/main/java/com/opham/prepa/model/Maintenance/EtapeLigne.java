@@ -22,4 +22,5 @@ public class EtapeLigne implements Serializable {
     private Integer MAINT_ETAPE_ETAT;
     private Integer MAINT_ETAPE_UPLOAD;
     private Integer MAINT_ETAPE_HAS_PJ;
+    private String MAINT_ETAPE_COMM;
 }

@@ -23,6 +23,7 @@ public class RealisationMapper implements RowMapper<Realisation> {
         real.setMAINT_UPLOAD_REAL(rs.getInt("MAINT_UPLOAD_REAL"));
         real.setMAINT_REAL_HAS_PJ(rs.getInt("MAINT_REAL_HAS_PJ"));
         real.setMAINT_REFERENCE_PIECE(rs.getString("MAINT_REFERENCE_PIECE"));
+        real.setMAINT_COMM_REAL(rs.getString("MAINT_COMM_REAL"));
         return real;
     }
 }

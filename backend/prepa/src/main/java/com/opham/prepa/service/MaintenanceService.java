@@ -417,9 +417,9 @@ public class MaintenanceService implements MaintenanceRepository {
 
 
     @Override
-    public void validerEtapeReal(String sessionId,String maintCode,String intervReal,String action,String execution,String fnr,Double prix,String marque,String dateReal,byte[] fichier, String reference) {
+    public void validerEtapeReal(String sessionId,String maintCode,String intervReal,String action,String execution,String fnr,Double prix,String marque,String dateReal,byte[] fichier, String reference, String commentaire) {
         JdbcTemplate jdb = userSessionManager.getUserJdbcTemplate(sessionId);
-        // La PJ est optionnelle. Si elle est présente, on la met à jour avant validation.
+
         if (fichier != null && fichier.length > 0) {
             String sqlUpdate = """
             UPDATE MAINT_OPHAM..MAINT_REALISATION
@@ -432,9 +432,9 @@ public class MaintenanceService implements MaintenanceRepository {
         }
 
         String sqlValidation =
-                "{call MAINT_OPHAM..x_ValiderEtapeReal(?, ?, ?, ?, ?, ?, ?, ?,?)}";
+                "{call MAINT_OPHAM..x_ValiderEtapeReal(?, ?, ?, ?, ?, ?, ?, ?,?,?)}";
 
-        jdb.update(sqlValidation,maintCode,intervReal,action,execution,fnr,prix,marque,dateReal,reference);
+        jdb.update(sqlValidation,maintCode,intervReal,action,execution,fnr,prix,marque,dateReal,reference,commentaire);
     }
 
     @Override
@@ -693,7 +693,6 @@ public class MaintenanceService implements MaintenanceRepository {
                     immatriculation
             );
         } else {
-            // Ne pas écraser IMAGE si aucune nouvelle photo n'a été envoyée
             String sql = "UPDATE MAINT_OPHAM..MAINT_VOITURE SET "
                     + "MARQUE = ?, "
                     + "ANNEE = ?, "
@@ -718,13 +717,9 @@ public class MaintenanceService implements MaintenanceRepository {
 
     public String getVoitureImage(String sessionId, String immatriculation) {
         JdbcTemplate jdb = userSessionManager.getUserJdbcTemplate(sessionId);
-
-
         jdb.execute("SET TEXTSIZE 10485760");
-
         String sql = "SELECT IMAGE FROM MAINT_OPHAM..MAINT_VOITURE WHERE IMMATRICULATION = ?";
         List<byte[]> rows = jdb.query(sql, (rs, rowNum) -> rs.getBytes("IMAGE"), immatriculation);
-
         if (rows.isEmpty() || rows.get(0) == null || rows.get(0).length == 0) {
             return null;
         }

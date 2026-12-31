@@ -411,6 +411,7 @@ public class MaintenanceController {
             @RequestParam(value = "MAINT_PRIX_REAL", required = false) Double prix,
             @RequestParam(value = "MAINT_MRAQUE_MARQUE", required = false) String marque,
             @RequestParam(value = "MAINT_REFERENCE_PIECE", required = false) String reference,
+            @RequestParam(value = "MAINT_COMM_REAL" ,required = false)String commentaire,
             @RequestParam(value = "MAINT_DATE_REAL") String dateReal,
             @RequestPart(value = "file", required = false) MultipartFile file
     ) throws IOException {
@@ -419,7 +420,7 @@ public class MaintenanceController {
                 ? file.getBytes()
                 : null;
 
-        maintenanceService.validerEtapeReal(sessionId,maintCode,intervReal,action,execution,fnr,prix,marque,dateReal,contenu,reference);
+        maintenanceService.validerEtapeReal(sessionId,maintCode,intervReal,action,execution,fnr,prix,marque,dateReal,contenu,reference,commentaire);
 
         return ResponseEntity.ok(
                 Collections.singletonMap("success", true)

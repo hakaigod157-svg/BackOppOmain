@@ -141,7 +141,7 @@ public interface MaintenanceRepository {
 
     List<FicheVoiture> getListeFicheVoiture(String sessionId);
 
-    void validerEtapeReal(String sessionId, String maintCode, String intervReal, String action, String execution, String fnr, Double prix, String marque, String dateReal, byte[] fichier, String reference);
+    void validerEtapeReal(String sessionId, String maintCode, String intervReal, String action, String execution, String fnr, Double prix, String marque, String dateReal, byte[] fichier, String reference,String commentaire);
 
     byte[] getEtapePrepaPJ(
             String sessionId, String maintCode, String etapeLigne);
